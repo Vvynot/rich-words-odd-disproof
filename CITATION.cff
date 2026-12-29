@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this disproof or Lean 4 formalization, please cite it as below."
+title: "Disproof of the Dvorakova-Mol-Pelantova Repetition Threshold Conjecture for Rich Words on All Odd Alphabets d >= 5"
+authors:
+  - family-names: Wang
+    given-names: Haotian
+repository-code: "https://github.com/Vvynot/rich-words-odd-disproof"
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+keywords:
+  - combinatorics on words
+  - rich words
+  - repetition threshold
+  - critical exponent
+  - Lean 4
+  - formal verification
