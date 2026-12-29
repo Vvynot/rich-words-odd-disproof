@@ -8,11 +8,5 @@ __pycache__/
 *.o
 *.out
 scripts/verify_infinite_odd_disproof
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.synctex.gz
 .DS_Store
 ._*

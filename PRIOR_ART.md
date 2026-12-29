@@ -1,0 +1,16 @@
+# Prior-Art Audit and Originality Record
+
+Audit date: **2026-12-29 UTC**.
+
+## Originality Classification Table
+
+| Result / Claim | Category | Closest Prior Work | Source URL & Earliest Verifiable Date | Our Actual Incremental Contribution | Remaining Priority Risk |
+|---|---|---|---|---|---|
+| **Disproof of Conjecture 1.1 for ALL odd $d = 2r+1 \ge 5$ (first disproofs for $d = 7, 9, 11, \dots$, exact $\mathrm{ce} = 2 + \frac{6}{7\cdot 4^r - 10} < E^*(\mathbf{u}_{4r+1})$, fully Lean 4 verified)** | **A** (Original result supported by multi-channel search) | T. Correia (`2026-12-08`, $d=5$ only via $\mathbf{u}_{10}$); `@chelindos-eng` (`2026-12-25`, Lean 4 of $d=5$ only) | https://doi.org/10.5281/zenodo.24967752 (`2026-12-08`); https://lefttosolve.com/p/rich-words-threshold-five (`2026-12-25`) | First counterexamples for $d = 7, 9, 11, \dots$, first infinite family of counterexamples, first pure-kernel Lean 4 formalization for all odd $d \ge 5$ | Low–moderate: active Dec 2026 AI-math research on `arXiv:2611.13676`; Zenodo search API was rate-limited (`403`), though direct records, GitHub, arXiv, `lefttosolve.com`, and `tomdco.com` showed zero $d \ge 7$ hits |
+| Inductive $2^+$-free rich seed family $B_r, R_r$ and $\tau$-twisted class-$\mathcal{P}$ family $\sigma_{2r+1}, \pi_{2r+1}$ | **A** (Original inductive construction) | None found (OEIS sequences `8,36,148,596`, `16,72,296,1192`, `35,147,595,2387` all 0 hits) | N/A | Elementary closed-form inductive construction replacing computer-searched 48-letter projections | Low |
+| $d = 5$ case ($\mathrm{RT}(\mathcal{C}_5) \le 35/17 < E^*(\mathbf{u}_9)$) | **C** (Prior art exists for both result & Lean proof) | T. Correia (`2026-12-08`) and `@chelindos-eng` (`2026-12-25`); Q. Wu (`2026-11-27`, $E^*(\mathbf{u}_9)$ bound) | https://doi.org/10.5281/zenodo.24967752 (`2026-12-08`); https://lefttosolve.com/p/rich-words-threshold-five (`2026-12-25`); https://doi.org/10.5281/zenodo.24580785 (`2026-11-27`) | Independent elementary construction fitting directly into the infinite odd-$d$ family; **no priority claimed on $d = 5$** | N/A — prior art credited explicitly |
+| Erratum from `v1.0.0`: `paper/main.tex` L37 coding $A \mapsto \mathtt{00}B_r$ | **F** (Erroneous draft text in `v1.0.0` — **FIXED in `v2.0.0`**) | External independent review caught `(c 00 B_r 00)^2 c` violation (`27/13 > 35/17` at $d=5$) | Confirmed computationally in `scripts/verify.py` Section `[4]` | Draft `paper/main.tex` superseded; all docs unified with exact Lean coding $P_{2r}=R_r\mathtt{0}R_r$, $D_r=P_{2r}\mathtt{00}P_{2r}$ | Resolved |
+| Erratum from `v1.0.0`: unproved $E^*(\mathbf{w}_d) = E^*(\mathbf{u}_{2d+1})$ claim | **E** (Unproved in v1.0.0 — **REMOVED in `v2.0.0`**) | N/A | N/A | Removed from claimed theorems and scripts until formally proved | Resolved |
+
+## Search Coverage
+Checked: arXiv (`2611.13676`, `2509.06104`, `cs.FL/2026-11`, `cs.FL/2026-12`, `math.CO/2026-12`), Zenodo direct records (`24580785`, `24967752`), GitHub global search (including `Toolbloxindex/solved-problems`, `lefttosolve2/open-math-agents` PR #367316, `the-omega-institute/trureturing`, `lgmol/Structure-Theorems-for-Rich-Words`, `levbush-math/rich-words`, `japeltom/*`), `lefttosolve.com`, `tomdco.com/research/feed.xml`, zbMATH Open, OpenAlex, Crossref, Semantic Scholar, OEIS, and researcher homepages.

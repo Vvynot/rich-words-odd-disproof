@@ -1,0 +1,623 @@
+# Clean-room Lean 4 Verification Log: RichWordsOddDisproof (v2.0.0)
+Date (UTC): 2026-12-29T17:21:51Z
+Lean version: Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version: Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+Source SHA256: 97341ff8c5e613cfddbf73fac637093486e8efa37f9eebdc823e93a098187f9d  MathProof/RichWordsOddDisproof.lean
+
+## Forbidden-token scan
+CLEAN: 0 matches
+
+## Fresh lake build (0 precompiled MathProof .olean)
+⚠ [6669/6670] Built MathProof.RichWordsOddDisproof (178s)
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Data.List.Infix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Topology.Algebra.Order.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean:937:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1035:46: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:1149:37: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:1154:65: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:1159:54: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:1163:57: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:1545:21: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:1560:38: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:1591:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1591:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1591:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1591:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1594:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1594:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1594:54: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1594:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1601:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1601:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1601:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1601:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1604:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1604:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1604:54: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1604:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1668:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1668:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1668:48: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1668:67: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1671:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1671:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1671:54: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1672:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1675:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1675:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1675:48: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1675:67: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1678:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1678:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1678:54: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:1679:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:2162:24: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:2377:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:2384:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:2528:22: This simp argument is unused:
+  List.append_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [renderBlocks]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:2688:35: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:2761:52: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:2763:52: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:3010:44: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:3064:20: This simp argument is unused:
+  List.append_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:3400:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3407:71: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3519:75: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3526:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3400:70: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3400:74: Unused tactic linter: `simp at hA1'` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3407:67: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3407:71: Unused tactic linter: `simp at hA2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3519:71: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3519:75: Unused tactic linter: `simp at hB1'` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3526:68: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3526:72: Unused tactic linter: `simp at hB2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3911:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3918:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3909:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:3916:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:3909:36: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3911:36: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3911:40: Unused tactic linter: `simp at heq` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3916:36: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3918:36: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:3918:40: Unused tactic linter: `simp at heq` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:4733:60: This simp argument is unused:
+  L1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:4733:64: This simp argument is unused:
+  L2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:4752:61: This simp argument is unused:
+  L1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:4752:65: This simp argument is unused:
+  L2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:4950:36: This simp argument is unused:
+  List.append_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.nil_append, List.getElem?_append_left hu_pos, List.cons_append,
+    List.getElem?_cons_zero] at hget
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:4980:12: This simp argument is unused:
+  List.dropLast_concat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:5023:23: This simp argument is unused:
+  List.append_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:5472:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:5477:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:5491:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:5472:46: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:5477:64: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:5491:83: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:6022:85: This simp argument is unused:
+  List.append_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:6175:67: This simp argument is unused:
+  ha0_len
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:6209:69: This simp argument is unused:
+  ha0_len
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:6920:26: This simp argument is unused:
+  List.dropLast_concat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:6955:31: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:6967:27: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hrev, ← List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:6986:58: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlen_te]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7047:27: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_append, List.length_reverse, hlen_te, List.length_cons, List.length_nil,
+    List.length_dropLast, List.length_map] at hlen
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7163:91: This simp argument is unused:
+  List.getElem?_cons_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.cons_append, List.nil_append, List.getElem?_cons_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7260:33: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7272:29: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hrev, ← List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7290:60: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlen_te]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7415:29: This simp argument is unused:
+  u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_append, List.length_reverse, hlen_te, List.length_cons, List.length_nil,
+    List.length_dropLast, List.length_map] at hlen
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:7778:8: Variable name `W` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _W
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:8864:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8865:16: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8875:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8876:16: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8902:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8903:16: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8913:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:8914:16: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MathProof/RichWordsOddDisproof.lean:9006:71: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:9016:85: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:9023:78: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:9039:86: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:9447:45: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:9510:45: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MathProof/RichWordsOddDisproof.lean:9785:5: Variable name `hp₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:10649:5: Variable name `s_flip` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s_flip
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:10665:5: Variable name `ha_le` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha_le
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: MathProof/RichWordsOddDisproof.lean:12561:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:12564:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MathProof/RichWordsOddDisproof.lean:12561:77: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MathProof/RichWordsOddDisproof.lean:12564:77: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6670/6670] Ran MathProof.RichWordsOddDisproof:irArts
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Data.List.Infix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Topology.Algebra.Order.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/RichWordsOddDisproof.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6670 jobs).
+
+## Axiom audit (#print axioms)
+RichWordsOddDisproof.rich_words_odd_disproof : ∀ (r : ℕ),
+  2 ≤ r →
+    ∃ w p q,
+      0 < q ∧
+        (∀ (i : ℕ), w i < 2 * r + 1) ∧
+          (∀ c < 2 * r + 1, ∃ i, w i = c) ∧
+            RichWordsOddDisproof.IsInfRich w ∧
+              RichWordsOddDisproof.AvoidsExpGt w p q ∧
+                (∃ i m t, RichWordsOddDisproof.HasPeriod (RichWordsOddDisproof.factor w i m) t ∧ m = p ∧ t = q) ∧
+                  (∃! lam, 2 < lam ∧ RichWordsOddDisproof.charPoly r lam = 0) ∧
+                    ∀ (lam : ℝ),
+                      2 < lam →
+                        RichWordsOddDisproof.charPoly r lam = 0 →
+                          ↑p / ↑q = 2 + 6 / (7 * 4 ^ r - 10) ∧ ↑p / ↑q < 1 + 1 / (3 - lam)
+@RichWordsOddDisproof.w_odd_attainsExp : ∀ {r : ℕ},
+  2 ≤ r →
+    ∃ i m t,
+      RichWordsOddDisproof.HasPeriod (RichWordsOddDisproof.factor (RichWordsOddDisproof.w_odd r) i m) t ∧
+        m = 2 * (RichWordsOddDisproof.R r).length + 3 ∧ t = (RichWordsOddDisproof.R r).length + 1
+@RichWordsOddDisproof.w_odd_surj : ∀ {r : ℕ}, 2 ≤ r → ∀ c < 2 * r + 1, ∃ i, RichWordsOddDisproof.w_odd r i = c
+'RichWordsOddDisproof.rich_words_odd_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RichWordsOddDisproof.w_odd_attainsExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RichWordsOddDisproof.w_odd_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RichWordsOddDisproof.w_odd_isInfRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RichWordsOddDisproof.w_odd_avoidsExpGt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RichWordsOddDisproof.lemma5_strict_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]

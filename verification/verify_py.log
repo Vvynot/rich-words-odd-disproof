@@ -1,0 +1,44 @@
+==============================================================================
+VERIFICATION: Infinite Disproof of Dvorakova-Mol-Pelantova Conjecture 1.1
+==============================================================================
+
+[1] Verifying Lemma 1: 2^+-free rich palindromes B_r, R_r (r = 2..5)
+  PASS r=2: |B_2|=   8 (np= 3), |R_2|=  16 (np= 4), rich=True, ce(R_2)=2 (2^+-free)
+  PASS r=3: |B_3|=  36 (np= 5), |R_3|=  72 (np= 6), rich=True, ce(R_3)=2 (2^+-free)
+  PASS r=4: |B_4|= 148 (np= 7), |R_4|= 296 (np= 8), rich=True, ce(R_4)=2 (2^+-free)
+  PASS r=5: |B_5|= 596 (np= 9), |R_5|=1192 (np=10), rich=True, ce(R_5)=2 (2^+-free)
+
+[2] Verifying Lemma 2: Symbolic fixed point z_k = sigma_k^omega(A)
+  PASS k=5: len(z)=1057, no AA/BB, square-free for p < 64, exact square periods=[64, 130, 264]
+  PASS k=7: len(z)=4129, no AA/BB, square-free for p < 256, exact square periods=[256, 514, 1032]
+
+[3] Verifying Lemmas 3 & 4: Morphism identity (t>=0), richness, i=1 factor, and exact CE
+  PASS d= 5 (r=2): pi_d(sigma_k^t(A))00==F[k+t] (t>=0) | rich=True (len= 170165) | i=1 attains 0 R_2 0 R_2 0 (35/17) | ce=35/17 (2.0588235294) < E*(u_ 9)=2.0592854490
+  PASS d= 7 (r=3): pi_d(sigma_k^t(A))00==F[k+t] (t>=0) | rich=True (len= 313491) | i=1 attains 0 R_3 0 R_3 0 (147/73) | ce=147/73 (2.0136986301) < E*(u_13)=2.0151691921
+  PASS d= 9 (r=4): pi_d(sigma_k^t(A))00==F[k+t] (t>=0) | rich=True (len=2464505) | i=1 attains 0 R_4 0 R_4 0 (595/297) | ce=595/297 (2.0033670034) < E*(u_17)=2.0038615167
+
+[4] Regression check: old buggy coding A -> 00 B_r violates bound via (c 00 B_r 00)^2 c
+  PASS r=2 (d=5): witness (c 00 B_2 00)^2 c found at idx= 27, exp=27/13 (2.07692308) > target=35/17 (2.05882353) and > E*(u_9) (2.05928545)
+  PASS r=3 (d=7): witness (c 00 B_3 00)^2 c found at idx= 83, exp=83/41 (2.02439024) > target=147/73 (2.01369863) and > E*(u_13) (2.01516919)
+  PASS r=4 (d=9): witness (c 00 B_4 00)^2 c found at idx=307, exp=307/153 (2.00653595) > target=595/297 (2.00336700) and > E*(u_17) (2.00386152)
+
+[5] Verifying Bonus Even Family d = 2r (d = 4, 6)
+  PASS even d=4 (r=2): rich=True (len= 26937) | prefix maxE=1689/797 (2.1191969887) < E*(u_ 7)=2.1197196907
+  PASS even d=6 (r=3): rich=True (len= 84149) | prefix maxE=10369/5109 (2.0295556860) < E*(u_11)=2.0299449929
+
+[6] Verifying Lemma 5: Exact rational inequality f_r(x_r) < 0 for r = 2..12
+  PASS r= 2 (d= 5): x_r^(2r)*(x_r-2) = 0.99184628 < 1  ==>  35/17 (2.0588235294) < E*(u_ 9) (2.0592854490)
+  PASS r= 3 (d= 7): x_r^(2r)*(x_r-2) = 0.90052458 < 1  ==>  147/73 (2.0136986301) < E*(u_13) (2.0151691921)
+  PASS r= 4 (d= 9): x_r^(2r)*(x_r-2) = 0.87065936 < 1  ==>  595/297 (2.0033670034) < E*(u_17) (2.0038615167)
+  PASS r= 5 (d=11): x_r^(2r)*(x_r-2) = 0.86121960 < 1  ==>  2387/1193 (2.0008382230) < E*(u_21) (2.0009727753)
+  PASS r= 6 (d=13): x_r^(2r)*(x_r-2) = 0.85833958 < 1  ==>  9555/4777 (2.0002093364) < E*(u_25) (2.0002438432)
+  PASS r= 7 (d=15): x_r^(2r)*(x_r-2) = 0.85748672 < 1  ==>  38227/19113 (2.0000523204) < E*(u_29) (2.0000610128)
+  PASS r= 8 (d=17): x_r^(2r)*(x_r-2) = 0.85724002 < 1  ==>  152915/76457 (2.0000130792) < E*(u_33) (2.0000152572)
+  PASS r= 9 (d=19): x_r^(2r)*(x_r-2) = 0.85716995 < 1
+  PASS r=10 (d=21): x_r^(2r)*(x_r-2) = 0.85715033 < 1
+  PASS r=11 (d=23): x_r^(2r)*(x_r-2) = 0.85714490 < 1
+  PASS r=12 (d=25): x_r^(2r)*(x_r-2) = 0.85714341 < 1
+
+==============================================================================
+ALL VERIFICATIONS PASSED DETERMINISTICALLY in 9.17s!
+==============================================================================
