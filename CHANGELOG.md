@@ -2,6 +2,10 @@
 
 Git history and `v1.0.0` are preserved unmodified. All corrections are disclosed via new commits and versioned releases.
 
+## [2.0.2] - 2026-12-30
+- Corrected a closed-form formula typo in `.zenodo.json` metadata description (`ce(w_d) = 2 + 6 / (7 * 4^r - 10)`, matching `RESULTS.md` and `RichWordsOddDisproof.lean`).
+- Added Concept DOI `10.5281/zenodo.25777464` to `CITATION.cff` and regenerated `SHA256SUMS`. No changes to Lean 4 proofs or verification scripts.
+
 ## [2.0.1] - 2026-12-30
 - Transferred repository from `Vvynot/rich-words-odd-disproof` to `VyMath/rich-words-odd-disproof` (GitHub permanently redirects the original URL; full commit and prior release history preserved unchanged).
 - Added `.zenodo.json` (`upload_type: "software"`, MIT license, scope boundaries, provenance, and AI-role disclosure) and updated `CITATION.cff` / `README.md` / `REPRODUCIBILITY.md` to canonical `VyMath` URLs for permanent Zenodo DOI archival.
