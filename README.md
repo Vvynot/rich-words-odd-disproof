@@ -1,5 +1,7 @@
 # Disproof of the Rich-Word Repetition Threshold Conjecture for All Odd Alphabets $d = 2r + 1 \ge 5$ (Lean 4 Formal Proof)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25777464.svg)](https://doi.org/10.5281/zenodo.25777464)
+
 This repository contains a **completely self-contained, pure-kernel Lean 4 formal proof** (`lean/MathProof/RichWordsOddDisproof.lean`, `0 sorry`, `0 native_decide`, strictly `[propext, Classical.choice, Quot.sound]`) disproving the rich-word repetition threshold conjecture $\mathrm{RT}(\mathcal{C}_d) = E^*(\mathbf{u}_{2d-1})$ (Dvořáková & Pelantová, *EJC* 33(2) 2026 #P2.15, Conjecture 3; restated as Conjecture 1.1 in Dvořáková, Mol, and Pelantová, `arXiv:2611.13676`) for **every odd alphabet size $d = 2r + 1 \ge 5$** simultaneously, via an explicit inductive primitive morphic construction.
 
 ## Important Corrections from `v1.0.0` (See [`CHANGELOG.md`](CHANGELOG.md))
