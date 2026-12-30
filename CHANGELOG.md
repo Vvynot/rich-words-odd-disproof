@@ -2,6 +2,11 @@
 
 Git history and `v1.0.0` are preserved unmodified. All corrections are disclosed via new commits and versioned releases.
 
+## [2.1.0] - 2026-12-30
+- Split the 13,054-line monolithic Lean file into 10 semantic Lean 4 `module` files (`lean/MathProof/RichWords/*.lean`, max 3,026 lines) with byte-identical theorem types and standard axioms (`[propext, Classical.choice, Quot.sound]`).
+- Added Palomar-compatible `lean/Challenge.lean` (89 lines, Mathlib-only imports), `lean/Solution.lean`, `lean/comparator.json`, `lean/formalization.yaml` (`agent-reviewed`), `docs/THEOREM_EXPLAINER_EN.md`, and `.github/workflows/palomar-preflight.yml`.
+- Updated `AUTHORS.md`, `formalization.yaml`, and `.zenodo.json` to transparently reflect AI-agent proof discovery/formalization/auditing under human project organization and maintenance (`Haotian Wang`), with no human mathematician peer review.
+
 ## [2.0.2] - 2026-12-30
 - Corrected a closed-form formula typo in `.zenodo.json` metadata description (`ce(w_d) = 2 + 6 / (7 * 4^r - 10)`, matching `RESULTS.md` and `RichWordsOddDisproof.lean`).
 - Added Concept DOI `10.5281/zenodo.25777464` to `CITATION.cff` and regenerated `SHA256SUMS`. No changes to Lean 4 proofs or verification scripts.

@@ -6,7 +6,7 @@ authors:
   - family-names: Wang
     given-names: Haotian
 repository-code: "https://github.com/VyMath/rich-words-odd-disproof"
-version: 2.0.2
+version: 2.1.0
 date-released: 2026-12-30
 doi: 10.5281/zenodo.25777464
 license: MIT
