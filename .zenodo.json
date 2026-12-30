@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "title": "Disproof of the Dvorakova-Pelantova / Dvorakova-Mol-Pelantova Rich-Word Repetition Threshold Conjecture for All Odd Alphabets d >= 5 (Lean 4 Formal Proof)",
+  "creators": [
+    {
+      "name": "Wang, Haotian"
+    }
+  ],
+  "description": "Pure-kernel Lean 4 formal proof (zero sorry, zero native_decide, standard axioms only) constructing an explicit infinite d-rich word for every odd alphabet size d = 2r + 1 >= 5 with exact critical exponent CE(w_d) = (2^(2r+1) + 3) / (2^(2r) + 1) (35/17 for d=5, 147/73 for d=7, 595/297 for d=9, ...), disproving Conjecture 3 of Dvorakova and Pelantova (EJC 33(2), 2026) for all odd d >= 5. Prior-art note: the d=5 value 35/17 was previously established by Tomas Correia (2026-12-08, doi:10.5281/zenodo.24967752) and formalized in Lean 4 by @chelindos-eng (2026-12-25); this archive provides the uniform infinite family for all odd d >= 7 and full odd-family formalization. Scope boundary: even d and exact lower bounds for RT_rich(d) remain open; E*(w_d) = E*(u_{2d+1}) is not formalized.",
+  "keywords": [
+    "combinatorics on words",
+    "rich words",
+    "repetition threshold",
+    "critical exponent",
+    "Lean 4",
+    "formal verification"
+  ],
+  "notes": "Initial GitHub public disclosure (v1.0.0): 2026-12-29T16:32:14Z under Vvynot/rich-words-odd-disproof; audited revision v2.0.0: 2026-12-29T17:29:45Z; transferred to VyMath/rich-words-odd-disproof on 2026-12-30 with permanent GitHub redirects preserved. AI systems assisted with proof search, Lean 4 formalization, verification scripts, and auditing under human direction; see AUTHORS.md."
+}

@@ -2,6 +2,11 @@
 
 Git history and `v1.0.0` are preserved unmodified. All corrections are disclosed via new commits and versioned releases.
 
+## [2.0.1] - 2026-12-30
+- Transferred repository from `Vvynot/rich-words-odd-disproof` to `VyMath/rich-words-odd-disproof` (GitHub permanently redirects the original URL; full commit and prior release history preserved unchanged).
+- Added `.zenodo.json` (`upload_type: "software"`, MIT license, scope boundaries, provenance, and AI-role disclosure) and updated `CITATION.cff` / `README.md` / `REPRODUCIBILITY.md` to canonical `VyMath` URLs for permanent Zenodo DOI archival.
+- Regenerated `SHA256SUMS`. No changes to Lean 4 proofs, C++ provers/verifiers, or mathematical theorems.
+
 ## [2.0.0] - 2026-12-29
 ### Critical Errata & Lean 4 Upgrades
 - **Fixed fatal draft coding error from `v1.0.0`:** Superseded `v1.0.0`'s `paper/main.tex` (whose line 37 erroneously wrote $A \mapsto \mathtt{00}B_r$ and omitted $P_{2r} = R_r\mathtt{0}R_r, D_r = P_{2r}\mathtt{00}P_{2r}$, violating the bound via $(c\,\mathtt{00}\,B_r\,\mathtt{00})^2 c$). Unified all documentation, scripts, and Lean 4 code on the exact verified coding $\pi_d(A) = \mathtt{00}D_r$, $\pi_d(B) = \mathtt{00}\tau(D_r)$, $\pi_d(\alpha_j) = \mathtt{00}P_j$, $\pi_d(\beta_j) = \mathtt{00}\tau(P_j)$ ($0 \le j \le 2r$).

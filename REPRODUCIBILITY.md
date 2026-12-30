@@ -2,7 +2,7 @@
 
 ## 1. Clean-Room Lean 4 Verification (~3 min on 2 CPU cores)
 ```bash
-git clone https://github.com/Vvynot/rich-words-odd-disproof.git
+git clone https://github.com/VyMath/rich-words-odd-disproof.git
 cd rich-words-odd-disproof/lean
 lake exe cache get
 lake build MathProof.RichWordsOddDisproof
