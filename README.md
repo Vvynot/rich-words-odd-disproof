@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25777464.svg)](https://doi.org/10.5281/zenodo.25777464)
 
-This repository contains a **completely self-contained, pure-kernel Lean 4 formal proof** (`lean/MathProof/RichWordsOddDisproof.lean`, `0 sorry`, `0 native_decide`, strictly `[propext, Classical.choice, Quot.sound]`) disproving the rich-word repetition threshold conjecture $\mathrm{RT}(\mathcal{C}_d) = E^*(\mathbf{u}_{2d-1})$ (Dvořáková & Pelantová, *EJC* 33(2) 2026 #P2.15, Conjecture 3; restated as Conjecture 1.1 in Dvořáková, Mol, and Pelantová, `arXiv:2611.13676`) for **every odd alphabet size $d = 2r + 1 \ge 5$** simultaneously, via an explicit inductive primitive morphic construction.
+This repository contains a **completely self-contained, pure-kernel Lean 4 formal proof** (modularized under `lean/MathProof/RichWords/*.lean` with a concise, Mathlib-only 89-line trusted statement in [`lean/Challenge.lean`](lean/Challenge.lean) and proved entry point [`lean/Solution.lean`](lean/Solution.lean); `0 sorry`, `0 native_decide`, strictly `[propext, Classical.choice, Quot.sound]`) disproving the rich-word repetition threshold conjecture $\mathrm{RT}(\mathcal{C}_d) = E^*(\mathbf{u}_{2d-1})$ (Dvořáková & Pelantová, *EJC* 33(2) 2026 #P2.15, `doi:10.37236/14600`, `arXiv:2509.06104`, Conjecture 3; restated as Conjecture 1.1 in Dvořáková, Mol, and Pelantová, `arXiv:2611.13676`) for **every odd alphabet size $d = 2r + 1 \ge 5$** simultaneously, via an explicit inductive primitive morphic construction.
+
+> **Audit & Scope Note:** Inside Lean 4, `RichWordsOddDisproof.rich_words_odd_disproof` proves exact $\mathrm{ce}(\mathbf{w}_{2r+1}) = 2 + \frac{6}{7 \cdot 4^r - 10} < 1 + \frac{1}{3 - \lambda_r}$, where $\lambda_r > 2$ is the unique real root of $x^{2r+1} - 2x^{2r} - 1 = 0$. This gives a strict **upper bound** on $\mathrm{RT}(\mathcal{C}_{2r+1})$ (the exact repetition threshold $\mathrm{RT}(\mathcal{C}_{2r+1})$ remains open). The identification $E^*(\mathbf{u}_{4r+1}) = 1 + \frac{1}{3 - \lambda_r}$ is an **external mathematical citation** from Dvořáková & Pelantová (`arXiv:2509.06104`, Property 7 / `doi:10.37236/14600`) and is not re-proved inside Lean.
 
 ## Important Corrections from `v1.0.0` (See [`CHANGELOG.md`](CHANGELOG.md))
 1. **Corrected fatal coding typo in `v1.0.0`'s `paper/main.tex` line 37:** `v1.0.0`'s LaTeX draft erroneously wrote $\pi_d(A) = \mathtt{00}B_r$ and omitted $P_{2r} = R_r\mathtt{0}R_r$ and $D_r = P_{2r}\mathtt{00}P_{2r}$. Under that buggy draft coding, the factor $(c\,\mathtt{00}\,B_r\,\mathtt{00})^2 c$ ($c = r+1$; at $d=5$, length $27$, period $13$, exponent $27/13 > 35/17$) violates the bound for every $r \ge 2$. The Lean 4 proof already used the **correct** coding $\pi_d(A) = \mathtt{00}D_r$, $\pi_d(B) = \mathtt{00}\tau(D_r)$, $\pi_d(\alpha_j) = \mathtt{00}P_j$, $\pi_d(\beta_j) = \mathtt{00}\tau(P_j)$ ($0 \le j \le 2r$). All documentation, scripts, and Lean code are now 100% unified on this exact coding, and `scripts/verify.py` includes an explicit regression check confirming the old draft bug.
@@ -21,6 +23,8 @@ For every $r \ge 2$ ($d = 2r + 1$, $k = 2r + 1$):
   $$\mathrm{RT}(\mathcal{C}_{2r+1}) \;\le\; \mathrm{ce}(\mathbf{w}_{2r+1}) \;=\; \frac{2|R_r| + 3}{|R_r| + 1} \;=\; 2 + \frac{6}{7 \cdot 4^r - 10} \;<\; E^*(\mathbf{u}_{4r+1}) \;=\; 1 + \frac{1}{3 - \lambda_{4r+1}}.$$
 
 ## Key Documents
+- [`docs/THEOREM_EXPLAINER_EN.md`](docs/THEOREM_EXPLAINER_EN.md) — 1-screen English explainer of the theorem, numerical examples, proof mechanism, and trust boundaries.
+- [`lean/Challenge.lean`](lean/Challenge.lean) & [`lean/Solution.lean`](lean/Solution.lean) — Palomar Challenge/Solution pair (`lean/comparator.json`, `lean/formalization.yaml`).
 - [`RESULTS.md`](RESULTS.md) — Exact theorem statements, CE vs $E^*$ vs RT definitions, Lean scope, and limitations.
 - [`PRIOR_ART.md`](PRIOR_ART.md) — Complete prior-art timeline and A–F originality classification.
 - [`VERIFICATION.md`](VERIFICATION.md) — Clean-room Lean 4 verification results and `#print axioms`.
@@ -31,6 +35,6 @@ For every $r \ge 2$ ($d = 2r + 1$, $k = 2r + 1$):
 
 ## Quick Verification
 ```bash
-cd lean && lake exe cache get && lake build MathProof.RichWordsOddDisproof
+cd lean && lake exe cache get && lake build MathProof Challenge Solution
 cd ../scripts && python3 verify.py
 ```

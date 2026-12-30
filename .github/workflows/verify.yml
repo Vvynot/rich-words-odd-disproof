@@ -20,13 +20,13 @@ jobs:
         working-directory: lean
         run: |
           lake exe cache get
-          lake build MathProof.RichWordsOddDisproof
+          lake build MathProof Challenge Solution
       - name: Audit forbidden tokens and axioms
         working-directory: lean
         run: |
-          ! grep -nE '^[[:space:]]*(sorry|admit|axiom|unsafe)\b|\bnative_decide\b' MathProof/RichWordsOddDisproof.lean | grep -vE '^[0-9]+:[[:space:]]*(--|/-|\*)'
+          ! grep -rnE '^[[:space:]]*(sorry|admit|axiom|unsafe)\b|\bnative_decide\b' MathProof/ Solution.lean | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(--|/-|\*)'
           lake env lean --stdin << 'LEAN'
-          import MathProof.RichWordsOddDisproof
+          import Solution
           #print axioms RichWordsOddDisproof.rich_words_odd_disproof
           #print axioms RichWordsOddDisproof.w_odd_attainsExp
           #print axioms RichWordsOddDisproof.w_odd_surj

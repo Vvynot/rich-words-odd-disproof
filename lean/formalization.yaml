@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Odd-Alphabet Disproof of the Rich-Word Repetition Threshold Conjecture (d = 2r + 1 >= 5)"
+  description: >-
+    Pure-kernel Lean 4 formalization proving that for every integer r >= 2 (every odd
+    alphabet size d = 2r + 1 >= 5), there exists an explicit infinite palindrome-rich
+    word w_odd r over {0, ..., 2r} (using every letter of the alphabet) whose exact
+    critical exponent is ce(w_odd r) = (2|R_r| + 3)/(|R_r| + 1) = 2 + 6/(7 * 4^r - 10)
+    (yielding 35/17 for d = 5, 147/73 for d = 7, 595/297 for d = 9, 2387/1193 for d = 11),
+    attained at index i = 1 by the factor 0 R_r 0 R_r 0. The formalization also proves
+    that x^(2r+1) - 2 x^(2r) - 1 = 0 has a unique real root lambda > 2 and that
+    2 + 6/(7 * 4^r - 10) < 1 + 1/(3 - lambda). Combined with the external theorem
+    E*(u_{4r+1}) = 1 + 1/(3 - lambda) of Dvorakova and Pelantova (Electron. J. Combin.
+    33(2) 2026 #P2.15, Property 7; restated as Conjecture 1.1 in Dvorakova, Mol, and
+    Pelantova, arXiv:2611.13676), this establishes the strict upper bound
+    RT(C_{2r+1}) <= ce(w_odd r) < E*(u_{4r+1}), disproving the repetition threshold
+    conjecture for all odd d >= 5 (first disproofs for all odd d >= 7; the d = 5 value
+    35/17 was previously established by Tomas Correia and formalized in Lean 4 by
+    @chelindos-eng). Scope limits: the exact value of RT(C_{2r+1}) and all even
+    alphabets d >= 6 remain open; the identification E*(u_{4r+1}) = 1 + 1/(3 - lambda)
+    is an external citation not re-proved in Lean; and E*(w_odd r) is not formalized.
+  authors:
+    - "Haotian Wang"
+  license: "MIT"
+  responsible_maintainers:
+    - "Haotian Wang"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.FL"
+  msc2020:
+    - "68R15"
+    - "05A05"
+    - "11B85"
+
+sources:
+  - title: "Uniform inductive disproof of the rich-word repetition threshold conjecture for all odd alphabets d = 2r + 1 >= 5 (first disproofs for d = 7, 9, 11, ...)"
+    authors:
+      - "Haotian Wang"
+    id: "doi:10.5281/zenodo.25777528"
+    type: "original-proof"
+    location: "https://github.com/VyMath/rich-words-odd-disproof"
+    relationship: "other"
+    note: >-
+      First presentation of the uniform inductive seed family B_r, R_r, the tau-twisted
+      primitive palindromic morphism sigma_{2r+1} and coding pi_{2r+1}, and the infinite
+      family of disproofs for all odd d = 2r + 1 >= 5 (first counterexamples and proofs
+      for all odd d >= 7). No priority is claimed for the d = 5 case 35/17, which was
+      previously proved by Tomas Correia (2026-12-08) and formalized in Lean 4 by
+      @chelindos-eng (2026-12-25). Version DOI 10.5281/zenodo.25777528 (v2.0.2);
+      Concept DOI 10.5281/zenodo.25777464.
+    license: "MIT"
+    author_endorsement: "participated"
+
+  - title: "The limit of repetition thresholds of rich sequences"
+    authors:
+      - "Ľubomíra Dvořáková"
+      - "Edita Pelantová"
+    id: "doi:10.37236/14600"
+    type: "paper"
+    location: "https://doi.org/10.37236/14600 (Electron. J. Combin. 33(2) 2026, #P2.15; arXiv:2509.06104)"
+    relationship: "other"
+    note: >-
+      Poses Conjecture 3 (RT(C_d) = E*(u_{2d-1}) for all d >= 2), disproved here for
+      all odd d >= 5, and proves Property 7 identifying E*(u_{4r+1}) = 1 + 1/(3 - lambda),
+      where lambda > 2 is the unique real root of x^(2r+1) - 2 x^(2r) - 1 = 0. Property 7
+      is an external mathematical dependency cited to link the algebraic bound proved in
+      Lean to E*(u_{4r+1}); it is not re-proved inside Lean.
+    author_endorsement: "not-contacted"
+
+  - title: "An automated approach to structure theorems for minimally repetitive rich words"
+    authors:
+      - "Ľubomíra Dvořáková"
+      - "Lucas Mol"
+      - "Edita Pelantová"
+    id: "arXiv:2611.13676"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.13676"
+    relationship: "background"
+    note: >-
+      Restates the conjecture as Conjecture 1.1 and establishes RT(C_4) = E*(u_7).
+    author_endorsement: "not-contacted"
+
+  - title: "A computer-assisted construction of a five-letter rich word with critical exponent 35/17"
+    authors:
+      - "Tomás Correia"
+    id: "doi:10.5281/zenodo.24967752"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24967752"
+    relationship: "background"
+    note: >-
+      First disproof for d = 5 (2026-12-08), constructing a 5-letter morphic image of
+      u_10 with critical exponent 35/17 < E*(u_9). Our d = 5 instance achieves the same
+      critical exponent 35/17 via an independent elementary inductive construction that
+      generalizes uniformly to all odd d = 2r + 1 >= 5.
+    author_endorsement: "not-contacted"
+
+  - title: "Rich words over five letters (upper bound RT(C_5) <= E*(u_9))"
+    authors:
+      - "Qianghao Wu"
+    id: "doi:10.5281/zenodo.24580785"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24580785"
+    relationship: "background"
+    note: >-
+      Prior d = 5 upper bound RT(C_5) <= E*(u_9) (2026-11-27) and marker-cut methods
+      preceding Correia's d = 5 disproof.
+    author_endorsement: "not-contacted"
+
+  - title: "Episturmian words and some constructions of de Luca and Rauzy"
+    authors:
+      - "Xavier Droubay"
+      - "Jacques Justin"
+      - "Giuseppe Pirillo"
+    id: "doi:10.1016/S0304-3975(00)00420-X"
+    type: "paper"
+    location: "Theor. Comput. Sci. 255 (2001), 539-553"
+    relationship: "background"
+    note: >-
+      Characterization of finite rich words via unique palindromic suffixes and
+      palindromic closure, formalized in MathProof/RichWords/Defs.lean.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://lefttosolve.com/p/rich-words-threshold-five"
+    relationship: "independent"
+    note: >-
+      First Lean 4 formalization of Tomas Correia's d = 5 disproof (ce = 35/17),
+      authored by @chelindos-eng (lefttosolve2/open-math-agents PR #367316, 2026-12-25).
+      Our formalization uses an independent inductive construction and proves the result
+      uniformly for all odd alphabet sizes d = 2r + 1 >= 5 (first disproofs and
+      formalizations for all odd d >= 7).
+
+status:
+  scope: >-
+    Fully proves RichWordsOddDisproof.rich_words_odd_disproof for all integers r >= 2
+    (odd d = 2r + 1 >= 5): alphabet inclusion and full surjectivity onto {0, ..., 2r},
+    infinite richness (every finite factor of length m has m + 1 distinct palindromic
+    factors), critical exponent upper bound AvoidsExpGt w p q, exact attainment at
+    index i = 1 with length p = 2|R_r| + 3 and period q = |R_r| + 1, existence and
+    uniqueness of the real root lambda > 2 of charPoly r, the identity
+    p / q = 2 + 6 / (7 * 4^r - 10), and the strict inequality p / q < 1 + 1 / (3 - lambda).
+    Not formalized: (1) the external theorem E*(u_{4r+1}) = 1 + 1 / (3 - lambda) from
+    Dvorakova-Pelantova Property 7; (2) any lower bound on RT(C_{2r+1}) (the exact
+    repetition threshold remains open); (3) the asymptotic critical exponent E*(w_odd r);
+    (4) even alphabets d = 2r >= 6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "LLM-assisted mathematical discovery and Lean 4 formalization agents (exact model logs not archived per-lemma)"
+      framework: "Iterative human-directed AI proof search, C++/Python exploration, and Lean 4 formalization"
+      tool_setup: >-
+        Lean 4 (v4.37.1) with Mathlib (v4.37.1), C++17 exploration and Eertree/Main-Lorentz
+        verification, Python (NumPy/SymPy) cross-checks, and lake comparator with nanoda_bin
+        and con-ron.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation (wilab) and macOS development machine"
+      prompting_notes: >-
+        Human author directed problem selection, construction verification, errata fixes
+        (v1.0.0 -> v2.0.0 coding unification), prior-art auditing, modularization, and
+        statement fidelity auditing; AI agents assisted in discovering the inductive seed
+        family, writing Lean 4 proofs, and refactoring for Palomar compliance.
+  spend_usd: "not tracked"
+  notes: >-
+    All proof terms are verified by the Lean 4 kernel (0 sorry, 0 native_decide, standard
+    axioms only) and independently replayed by Comparator using nanoda_bin and con-ron.
+    See AUTHORS.md for disclosure.
+
+fidelity:
+  divergences: >-
+    1. External bridge not re-proved in Lean: the theorem compares ce(w_odd r) directly
+    against 1 + 1 / (3 - lambda) where lambda > 2 is the unique real root of
+    x^(2r+1) - 2 x^(2r) - 1 = 0; identifying 1 + 1 / (3 - lambda) with E*(u_{4r+1})
+    relies on Property 7 of Dvorakova and Pelantova (Electron. J. Combin. 33(2) 2026
+    #P2.15, doi:10.37236/14600, arXiv:2509.06104).
+    2. Upper bound only: establishes RT(C_{2r+1}) <= 2 + 6 / (7 * 4^r - 10) < E*(u_{4r+1});
+    does not determine the exact value of RT(C_{2r+1}).
+    3. Historical v1.0.0 erratum resolved in v2.0.0: v1.0.0's draft LaTeX paper/main.tex
+    erroneously wrote pi_d(A) = 00 B_r (while the Lean proof already used the valid
+    coding pi_d(A) = 00 D_r); paper/main.tex was superseded and an explicit regression
+    test was added to scripts/verify.py.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Author-directed audit of Challenge definitions (IsPal, palFactors, IsRich, IsInfRich,
+    HasPeriod, AvoidsExpGt, charPoly) against Dvorakova-Pelantova (2026) and
+    Dvorakova-Mol-Pelantova (arXiv:2611.13676), prior-art search covering arXiv, Zenodo,
+    GitHub, lefttosolve.com, OEIS, and zbMATH (as of 2026-12-30), independent Python and
+    C++ cross-checks (up to 19.6M letters for d = 11), and local Comparator verification
+    with Lean default kernel, nanoda_bin, and con-ron. No external peer review has been
+    performed.
+
+alignment:
+  namespace: "RichWordsOddDisproof"
+  statements:
+    - source: "Original Theorem 1 (RESULTS.md); disproof of Dvorakova-Pelantova EJC 2026 Conjecture 3 / DMP arXiv:2611.13676 Conjecture 1.1 for all odd d = 2r + 1 >= 5"
+      lean: "RichWordsOddDisproof.rich_words_odd_disproof"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact headline theorem compared against Challenge.lean. Proves full (2r+1)-letter
+        alphabet coverage, infinite richness, exact critical exponent
+        (2|R_r|+3)/(|R_r|+1) = 2 + 6/(7*4^r - 10) (both upper bound and i = 1 attainment),
+        existence and uniqueness of the root lambda > 2 of charPoly r, and strict
+        inequality against 1 + 1/(3 - lambda). Disproof of Conjecture 1.1 follows via
+        the external citation E*(u_{4r+1}) = 1 + 1/(3 - lambda) (Property 7 of
+        Dvorakova-Pelantova, doi:10.37236/14600).
+
+acknowledgements: >-
+  Lean 4 and Mathlib community; Ľubomíra Dvořáková, Lucas Mol, and Edita Pelantová for
+  formulating Conjecture 1.1 and proving Property 7; Tomás Correia, @chelindos-eng, and
+  Qianghao Wu for prior d = 5 work; Palomar and Comparator maintainers (Lean kernel,
+  NanoDa, con-ron).

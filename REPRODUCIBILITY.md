@@ -1,13 +1,13 @@
 # Reproducibility Guide
 
-## 1. Clean-Room Lean 4 Verification (~3 min on 2 CPU cores)
+## 1. Clean-Room Lean 4 & Comparator Verification (~3 min on 2 CPU cores)
 ```bash
 git clone https://github.com/VyMath/rich-words-odd-disproof.git
 cd rich-words-odd-disproof/lean
 lake exe cache get
-lake build MathProof.RichWordsOddDisproof
+lake build MathProof Challenge Solution
 lake env lean --stdin << 'LEAN'
-import MathProof.RichWordsOddDisproof
+import Solution
 #check @RichWordsOddDisproof.rich_words_odd_disproof
 #print axioms RichWordsOddDisproof.rich_words_odd_disproof
 #print axioms RichWordsOddDisproof.w_odd_attainsExp
