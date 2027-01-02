@@ -141,16 +141,20 @@ related_formalizations:
 
 status:
   scope: >-
-    Proves RichWordsOddDisproof.rich_words_odd_disproof for all integers r >= 2
-    (odd d = 2r + 1 >= 5): alphabet inclusion and full surjectivity onto
-    {0, ..., 2r}, infinite richness, critical exponent upper bound AvoidsExpGt,
-    exact attainment at index i = 1 with length p = 2|R_r| + 3 and period
-    q = |R_r| + 1, existence and uniqueness of the real root lambda > 2 of
-    charPoly r, the identity p / q = 2 + 6 / (7 * 4^r - 10), and strict
-    inequality p / q < 1 + 1 / (3 - lambda). Not formalized: (1) external
-    Property 7 identifying E*(u_{4r+1}) = 1 + 1/(3 - lambda); (2) any lower
-    bound on RT(C_{2r+1}) (exact RT remains open); (3) E*(w_odd r); (4) even
-    alphabets d >= 6.
+    The compared Challenge theorem RichWordsOddDisproof.rich_words_odd_disproof
+    quantifies existentially for every integer r >= 2 (odd d = 2r + 1 >= 5)
+    over an infinite word w, an attainment index i, and positive integers p, q:
+    alphabet inclusion and full surjectivity onto {0, ..., 2r}, infinite
+    richness, critical exponent upper bound AvoidsExpGt w (p / q), exact
+    attainment at index i with length p and period q, existence and uniqueness
+    of the real root lambda > 2 of charPoly r, the identity
+    p / q = 2 + 6 / (7 * 4^r - 10), and the strict inequality
+    p / q < 1 + 1 / (3 - lambda). In the Solution construction
+    (MathProof/RichWords/), these existentials are explicitly instantiated by
+    w = w_odd r, index i = 1, factor 0 R_r 0 R_r 0, length p = 2|R_r| + 3, and
+    period q = |R_r| + 1. Not formalized: (1) external Property 7 identifying
+    E*(u_{4r+1}) = 1 + 1/(3 - lambda); (2) any lower bound on RT(C_{2r+1})
+    (exact RT remains open); (3) E*(w_odd r); (4) even alphabets d >= 6.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -221,13 +225,15 @@ alignment:
       module: "Solution"
       status: "proved"
       note: >-
-        Exact headline theorem compared against Challenge.lean. Proves full
-        (2r+1)-letter alphabet coverage, infinite richness, exact critical
-        exponent (2|R_r|+3)/(|R_r|+1) = 2 + 6/(7*4^r - 10) (both upper bound
-        and i = 1 attainment), existence and uniqueness of the root lambda > 2
-        of charPoly r, and strict inequality against 1 + 1/(3 - lambda).
-        Disproof of Conjecture 1.1 follows via external citation to Property 7
-        of Dvorakova-Pelantova (doi:10.37236/14600).
+        Exact headline theorem compared against Challenge.lean. The compared
+        statement quantifies existentially over an infinite (2r+1)-rich
+        surjective word w, attainment index i, and positive integers p, q with
+        exact critical exponent p / q = 2 + 6 / (7 * 4^r - 10) strictly below
+        1 + 1 / (3 - lambda) for the unique real root lambda > 2 of charPoly r;
+        the Solution/MathProof construction instantiates these with w_odd r,
+        index i = 1, factor 0 R_r 0 R_r 0, p = 2|R_r| + 3, and q = |R_r| + 1.
+        Disproof of Conjecture 3 / Conjecture 1.1 follows via external citation
+        to Property 7 of Dvorakova-Pelantova (doi:10.37236/14600).
 
 acknowledgements: >-
   Lean 4 and Mathlib community; Ľubomíra Dvořáková, Lucas Mol, and Edita
